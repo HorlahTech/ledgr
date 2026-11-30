@@ -20,10 +20,10 @@ import lombok.Setter;
 public abstract class BaseEntity {
         @GeneratedValue 
         @Id 
-           @Column(name = "id", nullable = false, updatable = false)
+        @Column(name = "id", nullable = false, updatable = false)
         private UUID id;
 
-    @Column(name = "created_at", nullable = false, updatable = false)
+        @Column(name = "created_at", nullable = false, updatable = false)
         private Instant createdAt;
          @Column(name = "updated_at", nullable = false)
         private  Instant updatedAt;
