@@ -1,4 +1,4 @@
-package com.awolumate.ledgr.exception;
+package com.awolumate.ledgr.application.exception;
 
 import org.springframework.http.HttpStatus;
 

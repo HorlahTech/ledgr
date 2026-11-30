@@ -1,0 +1,7 @@
+localhost {
+	reverse_proxy backend:8082
+    lb_policy round_robin
+    health_uri /actuator/health
+    health_interval 15s
+    health_timeout 5s
+}

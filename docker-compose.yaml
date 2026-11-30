@@ -1,0 +1,46 @@
+services:
+  database:
+    ports:
+      - 5432:5432
+    container_name: postgres_db
+    image: postgres
+    environment:
+      - POSTGRES_PASSWORD=user
+      - POSTGRES_USER=postgres
+      - POSTGRES_DB=ledgr
+    volumes:
+      - /Users/horlar/Documents/pg_container:/var/lib/postgresql
+    restart: always
+  backend:
+    build: .
+    ports:
+      - 8082:8082
+    container_name: ledgr_container
+    environment:
+       SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/ledgr
+       SPRING_DATASOURCE_USERNAME: postgres
+       SPRING_DATASOURCE_PASSWORD: user
+    depends_on:
+      - database
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8082/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+  caddy:
+    image: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./conf:/etc/caddy
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
