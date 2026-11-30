@@ -14,7 +14,7 @@ import lombok.Setter;
 
 @Getter 
 @Setter 
-@Table(name = "invoice")
+@Table(name = "invoicing")
 @Entity 
 
 public class Invoicing extends  BaseEntity{

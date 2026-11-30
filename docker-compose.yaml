@@ -5,11 +5,11 @@ services:
     container_name: postgres_db
     image: postgres
     environment:
-      - POSTGRES_PASSWORD=user
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-local-only}
       - POSTGRES_USER=postgres
       - POSTGRES_DB=ledgr
     volumes:
-      - /Users/horlar/Documents/pg_container:/var/lib/postgresql
+      - pg_data:/var/lib/postgresql
     restart: always
   backend:
     build: .
@@ -19,7 +19,7 @@ services:
     environment:
        SPRING_DATASOURCE_URL: jdbc:postgresql://database:5432/ledgr
        SPRING_DATASOURCE_USERNAME: postgres
-       SPRING_DATASOURCE_PASSWORD: user
+       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-local-only}
     depends_on:
       - database
     restart: always
@@ -44,3 +44,4 @@ services:
 volumes:
   caddy_data:
   caddy_config:
+  pg_data:
