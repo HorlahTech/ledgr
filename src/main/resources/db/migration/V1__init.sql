@@ -2,12 +2,11 @@ CREATE TABLE tennants (
     id            UUID  PRIMARY KEY DEFAULT gen_random_uuid(),
     email         VARCHAR(255) NOT NULL,
     business_name VARCHAR(255) NOT NULL,
-    password_hash VARCHAR(255) NOT NULL,
     created_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
     updated_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
-    CONSTRAINT ck_users_email_lowercase CHECK (email = lower(email)),
+    CONSTRAINT ck_tennants_email_lowercase CHECK (email = lower(email)),
 );
-CREATE UNIQUE INDEX ux_users_email ON users (email);
+CREATE UNIQUE INDEX ux_tennants_email ON users (email);
 
 CREATE TABLE payments(
     id       UUID  PRIMARY KEY DEFAULT gen_random_uuid(), 
