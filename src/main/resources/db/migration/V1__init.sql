@@ -7,7 +7,7 @@ CREATE TABLE tennants (
     phone         VARCHAR(255),
     CONSTRAINT ck_tennants_email_lowercase CHECK (email = lower(email))
 );
-CREATE UNIQUE INDEX ux_tennants_email ON users (email);
+CREATE UNIQUE INDEX ux_tennants_email ON tennants (email);
 
 CREATE TABLE payments(
     id       UUID  PRIMARY KEY DEFAULT gen_random_uuid(), 
