@@ -27,4 +27,5 @@ jobs:
       - env:
           COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
           COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-        run: curl --fail --request POST "$COOLIFY_WEBHOOK" --header "Authorization: Bearer $COOLIFY_TOKEN"
+        run: |
+                  curl --fail --request POST "$COOLIFY_WEBHOOK" \--header "Authorization: Bearer $COOLIFY_TOKEN"
