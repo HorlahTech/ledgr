@@ -4,29 +4,30 @@ CREATE TABLE tennants (
     business_name VARCHAR(255) NOT NULL,
     created_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
     updated_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
-    CONSTRAINT ck_tennants_email_lowercase CHECK (email = lower(email)),
+    phone         VARCHAR(255),
+    CONSTRAINT ck_tennants_email_lowercase CHECK (email = lower(email))
 );
 CREATE UNIQUE INDEX ux_tennants_email ON users (email);
 
 CREATE TABLE payments(
     id       UUID  PRIMARY KEY DEFAULT gen_random_uuid(), 
     amount        BIGINT NOT NULL,
-    refrence      VARCHAR(255)
+    refrence      VARCHAR(255),
     created_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
-    updated_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    updated_at    TIMESTAMPTZ  NOT NULL DEFAULT now()
 );
 CREATE TABLE notifications(
     id      UUID  PRIMARY KEY DEFAULT gen_random_uuid(), 
     created_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
-    updated_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    updated_at    TIMESTAMPTZ  NOT NULL DEFAULT now()
 );
 CREATE TABLE ledger(
     id       UUID  PRIMARY KEY DEFAULT gen_random_uuid(), 
     created_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
-    updated_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    updated_at    TIMESTAMPTZ  NOT NULL DEFAULT now()
 );
 CREATE TABLE invoicing(
     id       UUID  PRIMARY KEY DEFAULT gen_random_uuid(), 
     created_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
-    updated_at    TIMESTAMPTZ  NOT NULL DEFAULT now(),
+    updated_at    TIMESTAMPTZ  NOT NULL DEFAULT now()
 );
