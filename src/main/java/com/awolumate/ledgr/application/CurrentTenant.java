@@ -1,0 +1,33 @@
+package com.awolumate.ledgr.application;
+
+import java.util.Optional;
+import java.util.UUID;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
+
+public final class CurrentTenant {
+
+    private static final String CLAIM = "tenant_id";
+
+
+
+
+    public static Optional<UUID> find() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        if (auth instanceof JwtAuthenticationToken token) {
+            String value = token.getToken().getClaimAsString(CLAIM);
+            if (value != null && !value.isBlank()) {
+                return Optional.of(UUID.fromString(value));
+            }
+        }
+        return Optional.empty();
+    }
+
+
+    public static UUID require() {
+        return find().orElseThrow(() -> new IllegalStateException("No tenant on this thread"));
+    }
+}

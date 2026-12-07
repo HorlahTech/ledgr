@@ -41,6 +41,16 @@ services:
       - caddy_data:/data
       - caddy_config:/config
 
+  keycloack:
+    ports:
+      - 127.0.0.1:8083:8080
+    container_name: keycloack_container
+    environment:
+      - KC_BOOTSTRAP_ADMIN_USERNAME=admin
+      - KC_BOOTSTRAP_ADMIN_PASSWORD=admin
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: start-dev
+
 volumes:
   caddy_data:
   caddy_config:

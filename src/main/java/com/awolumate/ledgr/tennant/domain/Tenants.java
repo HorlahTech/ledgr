@@ -11,7 +11,7 @@ import lombok.EqualsAndHashCode;
 @Table 
 @Data 
 @EqualsAndHashCode(callSuper  = false)
-public class Tennants extends BaseEntity {
+public class Tenants extends BaseEntity {
 
     @Column(name = "business_name")
   private    String bussinessName;

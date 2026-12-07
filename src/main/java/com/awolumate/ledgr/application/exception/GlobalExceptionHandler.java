@@ -1,38 +1,70 @@
 package com.awolumate.ledgr.application.exception;
 
+import java.net.URI;
+import java.time.Instant;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
-
+import org.springframework.util.ObjectUtils;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 @RestControllerAdvice
-public class GlobalExceptionHandler {
+public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
 @ExceptionHandler(NotFoundException.class)
-    public ResponseEntity<ErrorResponseModel> handleNotFound(NotFoundException ex) {
-        return ResponseEntity.status(ex.getStatus())
-            .body(new ErrorResponseModel(ex.getErrorCode(), ex.getMessage()));
+    public ResponseEntity<Object> handleNotFound(NotFoundException ex) {
+            String details = ex.getMessage();
+      
+        ProblemDetail problemDetail =  ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, details);
+   problemDetail.setTitle("NOTFOUND");
+
+        problemDetail.setProperty("timestamp", Instant.now()); 
+        return  ResponseEntity.status(HttpStatus.NOT_FOUND).body(problemDetail);
     }
     @ExceptionHandler(ViolatedException.class)
-    public ResponseEntity<ErrorResponseModel> handleBusinessRule(ViolatedException ex) {
+    public ResponseEntity<Object> handleBusinessRule(ViolatedException ex) {
+         String details = ex.getMessage();
+      
+        ProblemDetail problemDetail =  ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, details);
+   problemDetail.setTitle("BADREQUEST");
+
+        problemDetail.setProperty("timestamp", Instant.now()); 
         return ResponseEntity.status(ex.getStatus())
-            .body(new ErrorResponseModel(ex.getErrorCode(), ex.getMessage()));
+            .body(problemDetail);
     }
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponseModel> handleValidation(MethodArgumentNotValidException ex) {
-        String details = ex.getBindingResult().getFieldErrors().stream()
-            .map(err -> err.getField() + ": " + err.getDefaultMessage())
-            .collect(Collectors.joining(", "));
-        return ResponseEntity.badRequest()
-            .body(new ErrorResponseModel("VALIDATION_FAILED", details));
-    }
+   
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponseModel> handleUnexpected(Exception ex) {
       
         return ResponseEntity.internalServerError()
             .body(new ErrorResponseModel("INTERNAL_ERROR", ex.getMessage() +" An unexpected error occurred, "));
     }
+
+
+      @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+      String details = ex.getMessage();
+      
+        ProblemDetail problemDetail =  ProblemDetail.forStatusAndDetail(ex.getStatusCode(), details);
+;   problemDetail.setTitle("Bad request");
+        problemDetail.setInstance(ex.getBody().getInstance());
+        problemDetail.setProperty("timestamp", Instant.now()); 
+        return ResponseEntity.status(status.value()).body(problemDetail);
+    }
+
+
+     
+
+   
+    
+ 
 }
