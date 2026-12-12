@@ -11,9 +11,12 @@ import com.awolumate.ledgr.tennant.domain.ApiKey;
 import com.awolumate.ledgr.tennant.domain.ApiKeyRepositories;
 
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
+
 
 
 @Service 
+@Slf4j
 public class ApikeyService {
     ApiKeyRepositories repositories;
     public ApikeyService(ApiKeyRepositories repositories) {
@@ -42,6 +45,7 @@ String hash = HashUtil.sha256(apiKey);
             .prefix(prefix)
             .tenantId(CurrentTenant.require()).
             build();
+
 repositories.save(shaedKey);
             return response;
 

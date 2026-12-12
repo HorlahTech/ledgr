@@ -7,10 +7,14 @@ import com.awolumate.ledgr.application.config.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.NoArgsConstructor;
 @Builder 
 @Entity 
 @Table (name = "apikey")
+@NoArgsConstructor
+@AllArgsConstructor
 public class ApiKey extends  BaseEntity{
 @Column(name = "prefix", nullable = false)
     private  String prefix;

@@ -1,5 +1,6 @@
 package com.awolumate.ledgr.tennant.web;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -47,11 +48,14 @@ if (customerId.isBlank() || customerId.isEmpty()) {
 return  objectMapper.convertValue(customer, CustomerResponse.class);
 }
 
-public CustomerResponse  getAllCustomer( ){
+public List<CustomerResponse>  getAllCustomer( ){
 
-
+List<CustomerResponse> customerResponsList = new ArrayList<>();
  final List<Customer> customers =   customerRepo.findByTennantId(CurrentTenant.require() ).orElseThrow(()->  new NotFoundException("Could not find this Customer"));
-return  objectMapper.convertValue(customers, CustomerResponse.class);
+ for (Customer customer : customers) {
+   customerResponsList.add( objectMapper.convertValue(customer, CustomerResponse.class));
+ }
+return  customerResponsList;
 }
 
 

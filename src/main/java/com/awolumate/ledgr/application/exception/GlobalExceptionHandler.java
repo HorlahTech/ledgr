@@ -46,7 +46,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     public ResponseEntity<ErrorResponseModel> handleUnexpected(Exception ex) {
       
         return ResponseEntity.internalServerError()
-            .body(new ErrorResponseModel("INTERNAL_ERROR", ex.getMessage() +" An unexpected error occurred, "));
+            .body(new ErrorResponseModel("INTERNAL_ERROR",  " An unexpected error occurred, "));
     }
 
 
@@ -62,7 +62,17 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
 
-     
+         @ExceptionHandler(InvalidAccessException.class)
+    public ResponseEntity<Object> handleBusinessRule(InvalidAccessException ex) {
+         String details = ex.getMessage();
+      
+        ProblemDetail problemDetail =  ProblemDetail.forStatusAndDetail(HttpStatusCode.valueOf(403), details);
+   problemDetail.setTitle("INVALID_ACCESS");
+
+        problemDetail.setProperty("timestamp", Instant.now()); 
+        return ResponseEntity.status(HttpStatusCode.valueOf(403))
+            .body(problemDetail);
+    }
 
    
     

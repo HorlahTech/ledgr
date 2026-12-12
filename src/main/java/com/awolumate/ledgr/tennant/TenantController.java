@@ -1,5 +1,7 @@
 package com.awolumate.ledgr.tennant;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 
 import org.springframework.http.ResponseEntity;
@@ -59,8 +61,8 @@ public ResponseEntity<Result<CustomerResponse>> getCustomer(@PathVariable String
 
 
 @GetMapping("/customer")
-public ResponseEntity<Result<CustomerResponse>> getallCustomer() {
-  final Result<CustomerResponse> result = new Result<>(customerService.getAllCustomer(), Resultstatus.SUCCESS, "Retrieved all Customer Successfully" );
+public ResponseEntity<Result<List<CustomerResponse>>> getallCustomer() {
+  final Result<List<CustomerResponse>> result = new Result<>(customerService.getAllCustomer(), Resultstatus.SUCCESS, "Retrieved all Customer Successfully" );
     return  ResponseEntity.status(200).body(result);
 }
 
