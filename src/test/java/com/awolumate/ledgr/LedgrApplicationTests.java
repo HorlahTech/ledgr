@@ -25,10 +25,7 @@ class LedgrApplicationTests {
 TenantsService tenantsService;
 @Autowired 
 TransactionHelper transactionHelper;
-	@Test 
-    void isNoTransaction(){
 
-    }
 
  
 }

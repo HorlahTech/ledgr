@@ -8,6 +8,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 
+import com.awolumate.ledgr.application.exception.NotFoundException;
+
 public final class CurrentTenant {
 
     private static final String CLAIM = "tenant_id";
@@ -28,6 +30,6 @@ public final class CurrentTenant {
 
 
     public static UUID require() {
-        return find().orElseThrow(() -> new IllegalStateException("No tenant on this thread"));
+        return find().orElseThrow(() -> new NotFoundException("Invalid Tenant Id"));
     }
 }

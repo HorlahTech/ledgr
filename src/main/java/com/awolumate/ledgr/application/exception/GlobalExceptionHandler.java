@@ -10,7 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.ObjectUtils;
+
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -25,7 +25,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             String details = ex.getMessage();
       
         ProblemDetail problemDetail =  ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, details);
-   problemDetail.setTitle("NOTFOUND");
+   problemDetail.setTitle("NOT_FOUND");
 
         problemDetail.setProperty("timestamp", Instant.now()); 
         return  ResponseEntity.status(HttpStatus.NOT_FOUND).body(problemDetail);
@@ -35,7 +35,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
          String details = ex.getMessage();
       
         ProblemDetail problemDetail =  ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, details);
-   problemDetail.setTitle("BADREQUEST");
+   problemDetail.setTitle("BAD_REQUEST");
 
         problemDetail.setProperty("timestamp", Instant.now()); 
         return ResponseEntity.status(ex.getStatus())

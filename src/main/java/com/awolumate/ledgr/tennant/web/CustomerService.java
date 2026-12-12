@@ -1,8 +1,13 @@
 package com.awolumate.ledgr.tennant.web;
 
+import java.util.List;
+import java.util.UUID;
+
 import org.springframework.stereotype.Service;
 
 import com.awolumate.ledgr.application.CurrentTenant;
+import com.awolumate.ledgr.application.exception.NotFoundException;
+import com.awolumate.ledgr.application.exception.ViolatedException;
 import com.awolumate.ledgr.tennant.domain.Customer;
 import com.awolumate.ledgr.tennant.domain.CustomerRepositories;
 
@@ -33,5 +38,21 @@ return  objectMapper.convertValue(
     customer,
       CustomerResponse.class);
 }
+public CustomerResponse  getCustomerById( String customerId){
+if (customerId.isBlank() || customerId.isEmpty()) {
+    throw new ViolatedException("Provide a valid CustomerId");
+}
+
+ final Customer customer =   customerRepo.findByIdAndTennantId(UUID.fromString(customerId), CurrentTenant.require() ).orElseThrow(()->  new NotFoundException("Could not find this Customer"));
+return  objectMapper.convertValue(customer, CustomerResponse.class);
+}
+
+public CustomerResponse  getAllCustomer( ){
+
+
+ final List<Customer> customers =   customerRepo.findByTennantId(CurrentTenant.require() ).orElseThrow(()->  new NotFoundException("Could not find this Customer"));
+return  objectMapper.convertValue(customers, CustomerResponse.class);
+}
+
 
 }

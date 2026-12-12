@@ -5,7 +5,8 @@ CREATE TABLE customers (
     name       VARCHAR(255) NOT NULL,
     email      VARCHAR(255) NOT NULL,
     phone      VARCHAR(255) NOT NULL,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX ix_customers_tenant ON customers (tenant_id);
 
@@ -22,7 +23,8 @@ CREATE TABLE apikey (
     hash       VARCHAR(255) NOT NULL,
     prefix      VARCHAR(255) NOT NULL,
     is_revoked BOOLEAN NOT NULL DEFAULT FALSE,
-    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+     updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX ix_apikey_tenant ON apikey (tenant_id);
 ALTER TABLE apikey ENABLE ROW LEVEL SECURITY;
