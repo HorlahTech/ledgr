@@ -30,6 +30,7 @@ public class Customer  extends  BaseEntity{
     @Column (name = "tenant_id", nullable = false)
      private UUID tennantId;
     @Column (name = "phone")
+
    private   String phone;
    
 
