@@ -2,10 +2,11 @@ package com.awolumate.ledgr.tennant;
 
 import java.util.List;
 
+import org.hibernate.validator.constraints.UUID;
 import org.springframework.http.HttpStatus;
-
 import org.springframework.http.ResponseEntity;
-
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,14 +21,8 @@ import com.awolumate.ledgr.tennant.web.CustomerService;
 
 import jakarta.validation.Valid;
 
-
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-
-
-
 @RestController
-// @EnableMethodSecurity 
+// @EnableMethodSecurity
 public class TenantController {
 
     CustomerService customerService;
@@ -37,34 +32,38 @@ public class TenantController {
         this.customerService = customerService;
         this.apikeyService = apikeyService;
     }
-    
-@PostMapping("/customer")
-// @PreAuthorize("hasRole('OWNER')")
-ResponseEntity<Result<CustomerResponse> > createCustomer(@RequestBody  @Valid CustomerRequest request){
- final Result<CustomerResponse> result = new Result<>( customerService.createCustomer(request), Resultstatus.SUCCESS, "Customer Created Successully" );
-    return  ResponseEntity.status(201).body(result);
-}
-@PostMapping ( "/apikey")
-ResponseEntity<Result<ApikeyResponse>> createApikey()
-{
-     final Result<ApikeyResponse> result = new Result<>( apikeyService.generateKey(), Resultstatus.SUCCESS, "Api-Key Created Successfully" );
-return ResponseEntity.status(HttpStatus.CREATED).body(result);
-}
 
+    @PostMapping("/customer")
+    // @PreAuthorize("hasRole('OWNER')")
+    ResponseEntity<Result<CustomerResponse>> createCustomer(@RequestBody @Valid CustomerRequest request) {
+        final Result<CustomerResponse> result = new Result<>(customerService.createCustomer(request),
+                Resultstatus.SUCCESS, "Customer Created Successully");
+        return ResponseEntity.status(201).body(result);
+    }
 
+    @PostMapping("/apikey")
+    ResponseEntity<Result<ApikeyResponse>> createApikey() {
+        final Result<ApikeyResponse> result = new Result<>(apikeyService.generateKey(), Resultstatus.SUCCESS,
+                "Api-Key Created Successfully");
+        return ResponseEntity.status(HttpStatus.CREATED).body(result);
+    }
 
-@GetMapping("/customer/{customerId}")
-public ResponseEntity<Result<CustomerResponse>> getCustomer(@PathVariable String customerId) {
-  final Result<CustomerResponse> result = new Result<>(customerService.getCustomerById(customerId), Resultstatus.SUCCESS, "Customer retrieved Successfully" );
-    return  ResponseEntity.status(200).body(result);
-}
+    @GetMapping("/customer/{customerId}")
+    public ResponseEntity<Result<CustomerResponse>> getCustomer(@PathVariable
 
+    @UUID(message = "Must be a Valid UUid")
 
-@GetMapping("/customer")
-public ResponseEntity<Result<List<CustomerResponse>>> getallCustomer() {
-  final Result<List<CustomerResponse>> result = new Result<>(customerService.getAllCustomer(), Resultstatus.SUCCESS, "Retrieved all Customer Successfully" );
-    return  ResponseEntity.status(200).body(result);
-}
+    String customerId) {
+        final Result<CustomerResponse> result = new Result<>(customerService.getCustomerById(customerId),
+                Resultstatus.SUCCESS, "Customer retrieved Successfully");
+        return ResponseEntity.status(200).body(result);
+    }
 
+    @GetMapping("/customer")
+    public ResponseEntity<Result<List<CustomerResponse>>> getallCustomer() {
+        final Result<List<CustomerResponse>> result = new Result<>(customerService.getAllCustomer(),
+                Resultstatus.SUCCESS, "Retrieved all Customer Successfully");
+        return ResponseEntity.status(200).body(result);
+    }
 
 }
