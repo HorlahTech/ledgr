@@ -34,7 +34,7 @@ ResponseEntity<CustomerResponse> createCustomer(@RequestBody  @Valid CustomerReq
 @PostMapping (name = "/apikey")
 ResponseEntity<ApikeyResponse> createApikey()
 {
-return ResponseEntity.status(HttpStatus.ACCEPTED).body(apikeyService.generateKey());
+return ResponseEntity.status(HttpStatus.CREATED).body(apikeyService.generateKey());
 }
 
 }

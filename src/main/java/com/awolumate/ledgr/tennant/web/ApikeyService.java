@@ -28,7 +28,7 @@ public class ApikeyService {
  randomKey.nextBytes(randomBytes);
  String key = BASE64_ENCODER.encodeToString(randomBytes);
 
-String prefix = "sk_key_";
+String prefix = key.substring(0, 5);
 String apiKey = prefix + key;
 String hash = HashUtil.sha256(apiKey);
    ApikeyResponse response = ApikeyResponse.builder()

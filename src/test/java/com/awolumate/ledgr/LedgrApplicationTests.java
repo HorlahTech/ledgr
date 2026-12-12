@@ -19,7 +19,7 @@ import com.awolumate.ledgr.tennant.web.TenantsService;
 
 // @ApplicationModuleTest()
 @SpringBootTest 
-// @Import(PostgressContainer.class) 
+@Import(PostgressContainer.class) 
 class LedgrApplicationTests {
 @Autowired 
 TenantsService tenantsService;

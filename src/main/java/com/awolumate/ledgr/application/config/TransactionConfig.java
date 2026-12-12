@@ -31,7 +31,7 @@ public class TransactionConfig {
                     if (emHolder != null) {
                         EntityManager em = emHolder.getEntityManager();
                         em.createNativeQuery("SELECT set_config('app.tenant_id', :tenantId, true)")
-                          .setParameter("tenantId", tenantId)
+                          .setParameter("tenant_id", tenantId.toString())
                           .getSingleResult();
                     }
                 }

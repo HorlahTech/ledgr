@@ -13,9 +13,10 @@ import org.springframework.security.oauth2.jwt.Jwt;
 
 public class RoleConverter implements  Converter<Jwt, Collection<GrantedAuthority>>{
 
-    private final  List<GrantedAuthority> authorities = new ArrayList<GrantedAuthority>();
     @Override
     public Collection<GrantedAuthority> convert(Jwt source) {
+
+     final  List<GrantedAuthority> authorities = new ArrayList<GrantedAuthority>();
 
  Map<String, Object> resourceAccess = source.getClaim("resource_access");
         if (resourceAccess != null) {
