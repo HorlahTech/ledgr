@@ -40,14 +40,14 @@ public class PhoneValidator implements ConstraintValidator<ValidPhone, String> {
     public boolean isValid(String value, ConstraintValidatorContext context) {
         try {
             if (value == null || value.isBlank()) {
-                throw new ViolatedException("Phone number cannot be empty");
+                return false;
             }
             Phonenumber.PhoneNumber number = phoneUtil.parse(value.trim(), defaultRegion);
             return phoneUtil.isValidNumber(number);
 
         } catch (NumberParseException e) {
-            // return false;
-            throw new ViolatedException("Invalid phone number");
+            return false;
+
         }
 
     }
