@@ -1,6 +1,25 @@
 {
   "id": "cfbab85f-c484-4f5e-b0f7-3f7bee64972d",
   "realm": "ledgr-realm",
+    "users": [
+    {
+      "username": "john",
+      "enabled": true,
+      "email": "john@example.com",
+      "emailVerified": true,
+      "firstName": "John",
+      "lastName": "Test",
+      "attributes": {
+        "tenant_id": ["11111111-1111-1111-1111-111111111111"]
+      },
+      "credentials": [
+        { "type": "password", "value": "john", "temporary": false }
+      ],
+      "clientRoles": {
+        "ledgr-app": ["OWNER"]
+      }
+    }
+  ],
   "notBefore": 0,
   "defaultSignatureAlgorithm": "RS256",
   "revokeRefreshToken": false,
@@ -749,7 +768,7 @@
       "enabled": true,
       "alwaysDisplayInConsole": false,
       "clientAuthenticatorType": "client-secret",
-      "secret": "**********",
+      "secret": "test-secret",
       "redirectUris": [
         "http://loclhost:8082/*"
       ],
