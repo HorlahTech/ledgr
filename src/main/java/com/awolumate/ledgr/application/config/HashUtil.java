@@ -11,8 +11,22 @@ public class HashUtil {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
             byte[] hashBytes = digest.digest(input.getBytes(StandardCharsets.UTF_8));
-            return HexFormat.of().formatHex(hashBytes); // Requires Java 17+
+            return HexFormat.of().formatHex(hashBytes);
         } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException("SHA-256 algorithm not found", e);
+        }
+    }
+
+    public static boolean isSha256Match(String rawToken, String storedHexHash) throws NoSuchAlgorithmException {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+
+            byte[] incomingHashBytes = digest.digest(rawToken.getBytes(StandardCharsets.UTF_8));
+
+            byte[] storedHashBytes = HexFormat.of().parseHex(storedHexHash);
+
+            return MessageDigest.isEqual(incomingHashBytes, storedHashBytes);
+        } catch (Exception e) {
             throw new RuntimeException("SHA-256 algorithm not found", e);
         }
     }

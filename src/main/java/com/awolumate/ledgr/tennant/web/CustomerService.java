@@ -41,7 +41,6 @@ public class CustomerService {
                 CustomerResponse.class);
     }
 
-    @Transactional(readOnly = true)
     public CustomerResponse getCustomerById(String customerId) {
         if (customerId.isBlank() || customerId.isEmpty()) {
             throw new ViolatedException("Provide a valid CustomerId");
@@ -53,7 +52,6 @@ public class CustomerService {
         return objectMapper.convertValue(customer, CustomerResponse.class);
     }
 
-    @Transactional(readOnly = true)
     public List<CustomerResponse> getAllCustomer() {
 
         List<CustomerResponse> customerResponsList = new ArrayList<>();

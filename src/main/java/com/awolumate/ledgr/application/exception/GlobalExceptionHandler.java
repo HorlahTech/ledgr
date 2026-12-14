@@ -77,4 +77,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 .body(problemDetail);
     }
 
+    @ExceptionHandler(AuthException.class)
+    public ResponseEntity<Object> handleAuthException(AuthException ex) {
+        String details = ex.getMessage();
+
+        ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(HttpStatusCode.valueOf(403), details);
+        problemDetail.setTitle("UNAUTHORIZED");
+        problemDetail.setProperty("error", details);
+        problemDetail.setProperty("timestamp", Instant.now());
+        return ResponseEntity.status(HttpStatusCode.valueOf(401))
+                .body(problemDetail);
+    }
+
 }

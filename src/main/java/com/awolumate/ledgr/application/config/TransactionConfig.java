@@ -1,18 +1,18 @@
 package com.awolumate.ledgr.application.config;
 
 
-import jakarta.persistence.EntityManager;
-
 import java.util.UUID;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.orm.jpa.EntityManagerHolder;
+import org.springframework.orm.jpa.JpaTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import com.awolumate.ledgr.application.CurrentTenant;
+
+import jakarta.persistence.EntityManager;
 
 @Configuration
 public class TransactionConfig {
@@ -22,9 +22,11 @@ public class TransactionConfig {
         return new JpaTransactionManager(emf) {
             @Override
             protected void doBegin(Object transaction, TransactionDefinition definition) {
+              
+              UUID tenantId = CurrentTenant.require();
                 super.doBegin(transaction, definition);
 
-                UUID tenantId = CurrentTenant.require();
+                
                 if (tenantId != null) {
                     EntityManagerHolder emHolder = (EntityManagerHolder)
                             TransactionSynchronizationManager.getResource(getEntityManagerFactory());
